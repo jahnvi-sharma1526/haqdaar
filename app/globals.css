@@ -626,6 +626,26 @@ html:has(#question-label) {
   .reveal { transition: none; }
 }
 
+/*
+ * Forced colours remove background fills and shadows. Keep a visible edge on the
+ * actions and track, and let the progress fill use the person's system highlight.
+ * Only override the styles in this mode so the normal themes do not change.
+ */
+@media (forced-colors: active) {
+  .btn-primary {
+    border: 1px solid currentColor;
+  }
+
+  [role="progressbar"] {
+    border: 1px solid CanvasText;
+  }
+
+  [role="progressbar"] > div {
+    background: Highlight;
+    forced-color-adjust: none;
+  }
+}
+
 /* ---------------------------------------------------------------------------
  * Print. Many people will carry a printout to the office, so the results page
  * is a document first and a web page second: no chrome, no colour flooding a
